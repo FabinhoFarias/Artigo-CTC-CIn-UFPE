@@ -2,6 +2,7 @@
 \IEEEoverridecommandlockouts
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 \usepackage{cite}
+\usepackage{enumitem}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
 \usepackage{graphicx}
@@ -36,17 +37,17 @@ Renan Stephano Barbosa Souza Rodrigues}
 
 \vspace{0.1cm}
 
-\IEEEauthorblockA{Email: \{fjcff, tsms, mvls, email4\}@cin.ufpe.br}
+\IEEEauthorblockA{Email: \{fjcff, tsms, mvls, rsbsr\}@cin.ufpe.br}
 }
 
 \maketitle
 
 \begin{abstract}
-This article ...
+The integration of generative and agentic Artificial Intelligence (AI) tools within higher education has reconfigured traditional learning methodologies, particularly in technology and computer science fields. While these tools significantly enhance productivity, they introduce a pedagogical dilemma between active cognitive tutoring and the risk of over-reliance or cognitive dependency. This study investigates how generative and agentic AI tools act as pedagogical supports in the daily routines of undergraduate computer students at the Center for Informatics (CIn) of the Federal University of Pernambuco (UFPE). Adopting an exploratory and descriptive mixed-methods approach, the research mapped literature and industrial guidelines alongside a quantitative survey answered by 23 students across four degree programs. Raw data underwent an Extraction, Transformation, and Loading (ETL) pipeline to binarize nominal variables and structure ordinal metrics. Statistical analysis was performed using Python, employing Spearman's rank correlation coefficient ($\rho$) to evaluate the relationship between technical prompt/RAG fluency and academic learning perception ($H_1$), and descriptive dummy comparison to test the prevalence of active conceptual use over direct code outsourcing ($H_2$). Inferential analyses further included Chi-Square ($\chi^2$) tests of independence and Mann-Whitney U tests to assess differences across academic phases and industry exposure. This comprehensive framework provides empirical insight into the evolving transition of students from active developers to critical code reviewers.
 \end{abstract}
 
 \begin{IEEEkeywords}
-6G, 3D Networks, DDoS
+Educação, Inteligência Artificial, Agentes, Otimização
 \end{IEEEkeywords}
 
 \section{Introdução}
@@ -66,112 +67,126 @@ O restante deste artigo está organizado da seguinte forma: A Seção \ref{sec:r
 
 \section{Referencial Teórico}
 
+\subsection{Inteligência Artificial Generativa e Agêntica na Educação}
+
+A IA generativa, impulsionada por Modelos de Linguagem de Grande Escala (LLMs), atua tradicionalmente como um agente reativo, capaz de sintetizar informações e gerar trechos de código sob demanda. No entanto, a evolução recente no desenvolvimento de software e nas metodologias de ensino aponta para a adoção de IAs agênticas \cite{kostopoulos2025}. Diferente do modelo de chat passivo, agentes autônomos possuem permissão para interagir ativamente com o ambiente de desenvolvimento (IDE), ler repositórios inteiros, executar comandos de terminal e iterar sobre logs de erro de forma independente \cite{anthropic2024}.
+
+No suporte pedagógico, a transição para sistemas agênticos reduz substancialmente a carga cognitiva extrínseca. Um estudante pode, por exemplo, delegar a configuração de orquestração de contêineres para focar exclusivamente na modelagem e arquitetura do sistema. Contudo, Kostopoulos et al. \cite{kostopoulos2025} alertam que essa delegação extrema introduz o risco de distanciamento técnico e de dependência cognitiva (\textit{over-reliance}), cenário em que o aluno aprova alterações estruturais profundas propostas pelo agente sem a devida compreensão da lógica subjacente ou das eventuais falhas de segurança introduzidas.
+
+\subsection{Letramento em IA e Dependência Cognitiva}
+
+O conceito de dependência cognitiva na era da IA refere-se à atrofia de habilidades fundamentais, como a ``síndrome da página em branco'' ou a incapacidade de iniciar um projeto sem assistência automatizada. Para mitigar esse risco, o letramento em IA torna-se essencial. Isso envolve não apenas saber usar a ferramenta, mas compreender suas limitações técnicas, como alucinações (geração de bibliotecas inexistentes ou lógicas falhas em linguagens de baixo nível) e vieses de treinamento.
+
+No contexto educacional, entretanto, os benefícios relacionados à produtividade devem ser analisados em conjunto com possíveis impactos sobre o processo de aprendizagem. Segundo Liu et al. \cite{liu2025}, embora ferramentas de geração automática de código possam aumentar a eficiência dos usuários, elas também podem reduzir o engajamento direto com atividades fundamentais de raciocínio computacional, depuração e construção de soluções. Esse cenário torna-se particularmente relevante para estudantes em processo de formação, que ainda estão consolidando conhecimentos sobre algoritmos, estruturas de dados e engenharia de software. 
+
+Essa transformação torna-se ainda mais evidente em cenários envolvendo sistemas agênticos, nos quais a IA é capaz de executar múltiplas etapas do desenvolvimento de forma autônoma. Segundo Kamalı et al. \cite{kamali2026}, o aumento da produção automatizada de código amplia a necessidade de mecanismos de revisão e controle humano, mantendo os desenvolvedores como responsáveis pelas decisões críticas e pela qualidade final do software. 
+
+Dessa forma, o uso de assistentes de programação baseados em IA apresenta simultaneamente oportunidades e desafios para o ensino de computação.
+
+\subsection{O Uso de Personas e Metodologias Ativas}
+
+Para que a IA atue como um verdadeiro tutor, e não como um oráculo que entrega respostas prontas, a aplicação de técnicas de \textit{Prompt Engineering} é fundamental. Um estudo relevante publicado na Revista Científica da UEMG demonstra a eficácia do uso de personas na interação com IAs generativas \cite{ricieri2024}. Ao atribuir um papel específico ao modelo (por exemplo, ``Aja como um professor sênior orientando um desenvolvedor júnior''), a comunicação torna-se mais direcionada e o retorno mais qualificado.
+
+No contexto acadêmico, essa técnica de personas casa perfeitamente com metodologias consagradas:
+
+\begin{itemize}
+    \item \textbf{Método Socrático:} A IA é instruída a assumir a persona de um tutor socrático, respondendo a dúvidas técnicas com perguntas guiadas, forçando o aluno a estruturar o próprio raciocínio para chegar à solução estrutural (como planejar uma API ou configurar um \textit{reverse proxy}).
+    \item \textbf{Técnica Feynman:} O aluno assume o papel de explicador, detalhando um conceito complexo para a IA, que por sua vez assume a persona de um avaliador para apontar falhas ou lacunas no raciocínio lógico submetido.
+\end{itemize}
+
+\subsection{Diretrizes da Indústria e Literatura Cinza}
+
+Devido à rápida evolução dos Modelos de Linguagem de Grande Escala (LLMs), a academia frequentemente enfrenta um descompasso temporal em relação ao estado da arte das técnicas de uso. Por essa razão, a literatura cinza — especificamente as documentações oficiais e guias de boas práticas publicados por empresas desenvolvedoras como Google (referentes ao Gemini) \cite{google2024} e Anthropic (referentes ao Claude) \cite{anthropic2024guide} — torna-se um pilar fundamental de referência técnica.
+
+Esses guias estabelecem padrões industriais para a formulação de comandos (\textit{Prompt Engineering}), gerenciamento de janelas de contexto (\textit{Context Window}) e mitigação de alucinações técnicas. Para estudantes de tecnologia, que frequentemente utilizam IA para arquitetar software estruturado, a aplicação direta dessas recomendações corporativas é o que diferencia o uso ingênuo da ferramenta (baseado em tentativa e erro) do uso avançado e pedagógico, onde a IA é calibrada por meio de \textit{system prompts} rigorosos para atuar como um validador de raciocínio lógico.
 
 
 \section{Metodologia de Pesquisa}
 \label{Research Methodology}
 
+Para atingir os objetivos propostos, este estudo adota uma abordagem de métodos mistos de natureza exploratória e descritiva. A pesquisa está dividida em duas etapas principais:
+\begin{itemize}
+    \item \textbf{Revisão de Literatura e Mapeamento Técnico:} Levantamento bibliográfico em bases de dados acadêmicas (sobre letramento digital e impactos cognitivos) aliado à análise de literatura cinza técnica, englobando as documentações oficiais de boas práticas de interação (\textit{Prompting Guides}) publicadas por empresas como Google e Anthropic. Esta base mista (acadêmica e industrial) fundamenta a criação das métricas utilizadas no instrumento de pesquisa, refletindo o uso real das tecnologias. 
+    \item \textbf{Pesquisa Quantitativa (\textit{Survey}):} Aplicação de um questionário estruturado voltado à coleta de dados empíricos.
+\end{itemize}
 
-\subsection{Search strings}
-The search for articles was 
+\subsection{População e Amostra}
 
-\subsection{Eligibility Criteria}
+O público-alvo da pesquisa quantitativa é composto exclusivamente por estudantes matriculados no Centro de Informática (CIn) da Universidade Federal de Pernambuco (UFPE), englobando os quatro cursos de graduação do centro: Ciência da Computação, Engenharia da Computação, Sistemas de Informação e Inteligência Artificial. A escolha desse grupo justifica-se pelo alto grau de letramento digital esperado e pela exposição contínua a problemas complexos de \textit{software} e \textit{hardware}.
 
-Among the selection criteria process to define which articles would be included on this study, some main questions were formulated to drivers the development of this research that should be encompassed by the selected articles, which are:
+\subsection{Instrumento de Coleta e Análise de Dados}
 
-\begin{enumerate}
-    \item How does 
-    \item How to 
-    \item How to 
-    \item What are the influences of 
+Os dados foram coletados por meio de um formulário digital anônimo, estruturado em seções principais:
+\begin{itemize}
+    \item \textbf{Perfil Acadêmico e Profissional:} Identificação do curso, fase atual e tempo de inserção no mercado de trabalho.
+    \item \textbf{Mapeamento de Ferramentas e Finalidades:} Frequência de uso, ecossistema de ferramentas adotado (modelos em nuvem, locais ou assistentes de IDE) e casos de uso práticos.
+    \item \textbf{Fluência Técnica e Interação:} Avaliação do domínio do aluno sobre técnicas avançadas (\textit{Prompting}, RAG, integração de APIs e aplicação de metodologias ativas como Técnica Feynman e Método Socrático).
+    \item \textbf{Produtividade vs. Dependência Cognitiva:} Mensuração, por meio de escalas Likert de 5 pontos, do impacto percebido na curva de aprendizagem, retenção de conhecimento sintático/arquitetural e capacidade de identificação de alucinações técnicas.
+    \item \textbf{Autonomia e IA Agêntica na Programação:} Avaliação da transição do uso passivo para o uso autônomo, medindo a frequência com que os estudantes delegam tarefas críticas (\textit{setup} de infraestrutura, resolução de \textit{bugs} e testes automatizados) para a IA, e a percepção sobre a mudança do papel de programador para revisor de código gerado.
+\end{itemize}
+
+Os resultados obtidos serão tabulados e submetidos a testes estatísticos descritivos e cruzamento de variáveis, buscando identificar padrões de comportamento, como a correlação entre a experiência prévia no mercado de trabalho e o nível de dependência cognitiva no ambiente acadêmico.
+
+
+\subsection{Tratamento e Estruturação dos Dados}
+
+Para garantir a validade estatística das análises e viabilizar o cruzamento quantitativo, os dados brutos coletados passaram por um processo de ETL (\textit{Extraction, Transformation and Loading}). O procedimento tem como objetivo remover campos textuais não estruturados e converter respostas categóricas em variáveis numéricas e binárias, resultando em bases de dados limpas nos formatos \textit{JSON} e \textit{CSV} para posterior inferência estatística.
+
+O dicionário de dados e as regras de conversão seguiram três abordagens metodológicas principais, dependendo da natureza da variável coletada:
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Variáveis de Perfil Acadêmico e Profissional (Nominais e Ordinais):} Para evitar distorções algorítmicas, a variável categórica nominal referente ao ``Curso'' sofreu um processo de binarização (\textit{One-Hot Encoding}), sendo desmembrada em quatro variáveis \textit{dummy} independentes (\textit{cursa\_ciencia\_da\_computacao}, \textit{cursa\_engenharia\_da\_computacao}, \textit{cursa\_sistemas\_da\_informacao} e \textit{cursa\_inteligencia\_artificial}), assumindo valor 1 para o curso selecionado e 0 para os demais. 
+    
+    Por outro lado, variáveis categóricas que apresentam progressão lógica foram tratadas como escalas ordinais para permitir análises de correlação. A fase do curso foi mapeada de 1 (Ciclo Básico) a 3 (Final); o vínculo com o mercado de trabalho foi quantificado de 0 (Não atua) a 3 (Profissional Pleno/Sênior); e a carga horária semanal de estudos com IA foi escalonada de 0 (0 a 2 horas) até 3 (Mais de 10 horas).
+    
+    \item \textbf{Mapeamento de Ferramentas e Finalidades de Uso (Variáveis \textit{Dummy}):} As questões de múltipla escolha, onde o respondente poderia assinalar diversas opções simultaneamente, foram decompostas. Cada ferramenta de IA (ex: \textit{ChatGPT}, \textit{Claude}, \textit{Copilot}, modelos locais) e cada finalidade de uso (ex: resumo, ideação, geração de código) foi transformada em uma variável binária autônoma, recebendo o valor 1 caso a opção estivesse contida na resposta original do estudante, e 0 caso contrário.
+    
+    \item \textbf{Mensuração de Fluência Técnica e Percepção Cognitiva:} O núcleo analítico da pesquisa baseou-se em respostas textuais padronizadas que foram convertidas estritamente para valores numéricos inteiros. As métricas de fluência técnica foram mapeadas em uma escala de frequência (1 a 4), enquanto as variáveis de percepção de produtividade e dependência cognitiva foram transcritas para uma Escala \textit{Likert} de 5 pontos (onde 1 = Discordo Totalmente e 5 = Concordo Totalmente).
 \end{enumerate}
 
+Esta estruturação rigorosa assegura que os dados textuais originários do formulário sejam matematicamente tratáveis, habilitando o uso de testes de independência e correlação para responder às hipóteses de pesquisa estabelecidas.
 
 
 
 
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=1\linewidth]{images/5th_generation_mobile_network_(5G)_logo.jpg}
-    \caption{3D Network overview.}
-    \label{fig:3Dnetwork}
-\end{figure}
 
-\subsection{DDoS Attacks}
+% \begin{figure}[!h]
+%     \centering
+%     \includegraphics[width=1\linewidth]{images/5th_generation_mobile_network_(5G)_logo.jpg}
+%     \caption{3D Network overview.}
+%     \label{fig:3Dnetwork}
+% \end{figure}
 
+\subsection{Procedimentos de Análise Estatística}
 
-When it comes mainly to 3D networks that can make use ...
+Para garantir a validade do método quantitativo, as hipóteses primárias foram estritamente operacionalizadas com base nas variáveis tratadas na Seção 3.3.
 
-\begin{figure*}[!h]
-   \centering
-   \includegraphics[width=0.8\linewidth]{images/5th_generation_mobile_network_(5G)_logo.jpg}
-        \caption{DDoS attack during computational offloading.}
-        \label{fig:ddos_offloading}
-\end{figure*}
+\begin{itemize}
+    \item \textbf{Operacionalização da $H_1$ (Letramento vs. Eficiência de Aprendizado):} O construto de ``letramento técnico'' foi operacionalizado pelas variáveis de matriz de frequência \textit{fluencia\_prompt\_avancado} e \textit{fluencia\_rag} (mensuradas de 1 a 4). A percepção de uma ``curva de aprendizado eficiente'' foi medida através da variável \textit{likert\_absorcao\_conteudo} (a percepção de absorver conteúdo tão bem quanto por métodos tradicionais) e \textit{likert\_ia\_critica} (aprender mais quando a IA atua como crítica), ambas em escala \textit{Likert} de 5 pontos. A relação entre essas ordinais será avaliada pelo Teste de Correlação de Spearman ($\rho$).
+    
+    \item \textbf{Operacionalização da $H_2$ (Ideação vs. Geração Final):} O padrão de uso foi analisado de forma descritiva e comparativa através das variáveis binárias (\textit{dummies}) extraídas das finalidades de uso. A frequência relativa de marcação das variáveis \textit{fin\_explicacao} (quebra de conceitos complexos) e \textit{fin\_ideacao} (\textit{brainstorming}) será testada estatisticamente contra a variável de resolução direta \textit{fin\_codigo} (escrita de código pronto) para verificar a prevalência do uso pedagógico sobre a terceirização de entregas.
+\end{itemize}
 
-
-
-\section{Current Research}
-\label{Current research}
-\subsection{Resource Allocation in 3D 6G Networks}
-\subsubsection{Virtualization-based method}
-
-As a way to increase the effectiveness...
-
-\subsubsection{AI/ML-based resource management method}
-
-AI/ML-based methods have...
-
-
-\begin{table}[!h]
-\centering
-    %\begin{adjustbox}{width=1\textwidth}
-    %\small
-    \caption{Stages of the testbed}
-    \label{dut}
-    \begin{tabular}{|l|l|} 
-        \hline
-        \textbf{Stage} & \textbf{Length of Time $t(s)$}\\ 
-        \hline
-        \textbf{System sleep mode}    &  from 0 to 20s\\ 
-        \hline
-        \textbf{Network attach}        & from 20 to 30s\\ 
-        \hline
-        \textbf{IDLE mode}   & from 30 to 60s\\ 
-        \hline
-        \textbf{Voice call over IMS}        & from 60 to 120s \\
-        \hline
-    \end{tabular}
-        \label{stages}
-\end{table}
-
-
-\subsection{DDoS Attacks in 3D Networks}
-
-\subsubsection{Virtualization-based solution}
-As Distributed Denial of Dervice (DDoS) attacks have now ...
-
-\subsubsection{AI/ML solutions}
-
-Other research has ....
-
-\subsection{DDoS Attacks on Resource Allocation in 3D 6G Networks}
-
-\subsubsection{Solutions with Virtualization for energy and computing resources}
-
-When it comes to 3D networks, it is very important ...
-
-\subsubsection{AI solutions for energy and computing resources}
-
-Internet of Things (IoT) devices are...
+Após a estruturação e codificação das variáveis na etapa de tratamento, a base de dados resultante foi submetida a um fluxo de análise estatística quantitativa implementado em ambiente de programação \textit{Python}, utilizando bibliotecas especializadas para a execução dos testes inferenciais e geração de matrizes de correlação.
 
 
 
 
-\section{Resultados e discussão}
+
+
+
+\section{Resultados e Discussão}
 \label{Challenges and Opportunities}
 
-Among the challenges ...
+Como resultado da pesquisa, obteve-se um total de 23 respostas válidas de estudantes de graduação do Centro de Informática (\textit{CIn}) da UFPE, observando-se maior predominância de respondentes matriculados no curso de Sistemas de Informação. A partir desses dados brutos, executou-se o procedimento de \textit{ETL} detalhado na seção anterior. Embora nem todas as variáveis mapeadas atuem de forma direta no teste das hipóteses primárias, sua inclusão no modelo é fundamental para contextualizar os fatores moderadores que influenciam as correlações observadas. O plano de análise estruturou-se em duas fases complementares: exploratória/visual e inferencial.
+
+A fase exploratória consistiu no levantamento de frequências absolutas e relativas para caracterizar o perfil demográfico da amostra e mapear os padrões de adoção de ferramentas do ecossistema de IA. Para avaliar a relação preliminar entre as variáveis de fluência técnica e os construtos de impacto cognitivo, gerou-se uma matriz de correlação visual em formato de mapa de calor (\textit{heatmap}). Dado que os dados provenientes da Escala \textit{Likert} e das matrizes de frequência possuem natureza estritamente ordinal e não apresentam distribuição normal (gaussiana), adotou-se o coeficiente de correlação de postos de Spearman ($\rho$) como métrica para mensurar a força e a direção da associação linear entre esses fatores.
+
+Na fase de estatística inferencial, conduziram-se testes de hipóteses para validar as correlações e as diferenças observadas entre os grupos segmentados de estudantes. Para investigar a associação entre variáveis categóricas binárias — como a escolha por ferramentas agênticas específicas e a atuação prévia no mercado de trabalho —, aplicou-se o Teste Qui-Quadrado de Independência ($\chi^2$). 
+
+Para a comparação de medianas de percepção (abrangendo os construtos de dependência cognitiva, perda de sintaxe de código e retenção de conhecimento técnico) entre grupos independentes — tais como alunos integrados ao mercado \textit{versus} alunos de dedicação exclusiva, ou estudantes posicionados no início \textit{versus} final do curso —, utilizou-se o Teste U de Mann-Whitney, configuração não-paramétrica robusta quando comparada ao Teste T de \textit{Student}. Para todas as análises inferenciais, fixou-se o nível de significância bicaudal em 5\% ($p < 0,05$) como critério de corte para a rejeição da hipótese nula ($H_0$), garantindo que os padrões identificados na comunidade acadêmica do centro possuam relevância estatística confiável.
+
+
 
 
 \section{Conclusion}
